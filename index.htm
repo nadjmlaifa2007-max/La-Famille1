@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Famille Restaurant</title>
+  <style>
+    :root {
+      --bg: #111111;
+      --surface: rgba(24, 24, 24, 0.90);
+      --surface-2: rgba(34, 34, 34, 0.94);
+      --border: #2e2e2e;
+      --red: #d62828;
+      --red-hover: #ef4444;
+      --red-text: #ff5c5c;
+      --red-soft: rgba(214, 40, 40, 0.18);
+      --text: #f5f5f5;
+      --muted: #b8b8b8;
+      --whatsapp: #25d366;
+      --facebook: #3b82f6;
+      --map: #f59e0b;
+      --shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* خلفية الصورة تغطي الصفحة بالكامل مع تدرج داكن للأسفل */
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(
+          to bottom,
+          rgba(17, 17, 17, 0.34) 0%,
+          rgba(17, 17, 17, 0.56) 38%,
+          rgba(17, 17, 17, 0.82) 72%,
+          rgba(17, 17, 17, 0.95) 100%
+        ),
+        url("La Famille 2.jpg");
+      background-size: cover, cover;
+      background-position: center top, center top;
+      background-repeat: no-repeat, no-repeat;
+    }
+
+    header,
+    section.hero,
+    section.controls,
+    main,
+    section.gallery-section,
+    section.rating-section,
+    footer,
+    #toast {
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 24px;
+      min-height: 74px;
+      background-color: rgba(18, 18, 18, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--red);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--red);
+      background-color: #f7f5ee;
+    }
+
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      font-style: italic;
+      color: var(--red-text);
+      letter-spacing: 0.6px;
+      direction: ltr;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fb-header-link,
+    .map-header-link {
+      text-decoration: none;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .fb-header-link {
+      color: #dbeafe;
+      background-color: rgba(59, 130, 246, 0.18);
+      border: 1px solid rgba(59, 130, 246, 0.45);
+    }
+
+    .fb-header-link:hover {
+      background-color: rgba(59, 130, 246, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .map-header-link {
+      color: #fde68a;
+      background-color: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.48);
+    }
+
+    .map-header-link:hover {
+      background-color: rgba(245, 158, 11, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .pin-icon {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    #cart-btn {
+      background-color: var(--red);
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    #cart-btn:hover {
+      background-color: var(--red-hover);
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      padding: 44px 18px 26px;
+      background-color: transparent;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #ff8c8c;
+      background-color: rgba(20, 20, 20, 0.85);
+      border: 1px solid rgba(214, 40, 40, 0.65);
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h2 {
+      font-size: clamp(1.55rem, 3vw, 2.1rem);
+      margin-bottom: 6px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+    }
+
+    .hero p {
+      color: #d4d4d4;
+      max-width: 600px;
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: inline-block;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--red);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--red-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: var(--text);
+      background-color: rgba(32, 32, 32, 0.78);
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(50, 50, 50, 0.9);
+      transform: translateY(-1px);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .controls {
+      padding: 12px 18px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    #search-input {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background-color: rgba(20, 20, 20, 0.92);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    #search-input:focus {
+      outline: none;
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px var(--red-soft);
+    }
+
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-btn {
+      min-height: 34px;
+      padding: 5px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background-color: rgba(26, 26, 26, 0.88);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-family: inherit;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .cat-btn:hover {
+      border-color: var(--red);
+      transform: translateY(-1px);
+    }
+
+    .cat-btn.active {
+      background-color: var(--red);
+      color: #ffffff;
+      border-color: var(--red);
+      font-weight: 700;
+    }
+
+    #menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+      padding: 16px 18px 18px;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-top: 3px solid var(--red);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(239, 68, 68, 0.55);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      background-color: var(--surface-2);
+    }
+
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-cat-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background-color: rgba(17, 17, 17, 0.86);
+      color: #ff8585;
+      border: 1px solid rgba(214, 40, 40, 0.55);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .card-body {
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .card-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .size-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 4px;
+    }
+
+    .size-btn {
+      flex: 1;
+      min-width: 34px;
+      padding: 5px 6px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-2);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .size-btn.active {
+      background-color: var(--red);
+      border-color: var(--red);
+      color: #ffffff;
+    }
+
+    .card-price {
+      color: var(--red-text);
+      font-weight: 800;
+      font-size: 1.02rem;
+      margin-top: 4px;
+    }
+
+    .add-btn {
+      width: 100%;
+      padding: 9px;
+      border: none;
+      border-radius: 9px;
+      background-color: var(--red);
+      color: #ffffff;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background-color 0.15s ease;
+    }
+
+    .add-btn:hover {
+      background-color: var(--red-hover);
+    }
+
+    .card-qty-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: var(--surface-2);
+      border: 1px solid var(--red);
+      border-radius: 9px;
+      padding: 4px;
+    }
+
+    .card-qty-box button {
+      width: 34px;
+      height: 32px;
+      border: none;
+      border-radius: 7px;
+      background-color: var(--red);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .card-qty-box button:hover {
+      background-color: var(--red-hover);
+    }
+
+    .card-qty-box span {
+      font-weight: 700;
+      color: var(--red-text);
+    }
+
+    .empty-menu {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 28px 16px;
+      background-color: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      color: var(--muted);
+    }
+
+    /* قسم معرض الصور المخصص (1.jpg ، 2.jpg ، 3.jpg) */
+    .gallery-section {
+      padding: 0 18px 14px;
+    }
+
+    .gallery-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--red);
+      border-radius: 15px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .gallery-header h2 {
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .gallery-header p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .gallery-card {
+      background-color: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-caption {
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      border-top: 1px solid var(--border);
+    }
+
+    .rating-section {
+      padding: 0 18px 12px;
+    }
+
+    .rating-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--red);
+      border-radius: 15px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .rating-box h2 {
+      font-size: 1.15rem;
+    }
+
+    .rating-box p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .stars-group {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-start;
+      gap: 6px;
+    }
+
+    .star-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      width: 44px;
+      height: 42px;
+      font-size: 1.35rem;
+      line-height: 1;
+      color: #666666;
+      cursor: pointer;
+      transition: transform 0.12s ease, color 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
+    }
+
+    .star-btn:hover,
+    .star-btn:hover ~ .star-btn {
+      color: var(--red-hover);
+      border-color: var(--red-hover);
+      background-color: var(--red-soft);
+      transform: scale(1.05);
+    }
+
+    .star-btn.active {
+      color: var(--red-text);
+      border-color: var(--red);
+      background-color: var(--red-soft);
+    }
+
+    .rating-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .rating-summary strong {
+      color: var(--red-text);
+    }
+
+    #rating-status {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    #cart-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    #cart-modal.open {
+      display: flex;
+    }
+
+    .cart-box {
+      width: 100%;
+      max-width: 460px;
+      background-color: #181818;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--red);
+      border-radius: 15px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow);
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-header h2 {
+      font-size: 1.15rem;
+    }
+
+    .cart-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    #clear-cart-btn {
+      background: rgba(214, 40, 40, 0.16);
+      color: var(--red-text);
+      border: 1px solid rgba(214, 40, 40, 0.5);
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    #clear-cart-btn:hover {
+      background: var(--red);
+      color: #ffffff;
+    }
+
+    #close-cart {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      gap: 8px;
+    }
+
+    .cart-item-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .qty-controls button {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--red);
+      background-color: var(--red);
+      color: #ffffff;
+      cursor: pointer;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .qty-controls button:hover {
+      background-color: var(--red-hover);
+    }
+
+    .qty-controls .remove-item-btn {
+      background-color: #2b2b2b;
+      border-color: #444444;
+      color: #ff8080;
+      font-size: 0.82rem;
+    }
+
+    .qty-controls .remove-item-btn:hover {
+      background-color: var(--red);
+      border-color: var(--red);
+      color: #ffffff;
+    }
+
+    .order-type-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .type-btn {
+      padding: 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 600;
+      font-family: inherit;
+    }
+
+    .type-btn.active {
+      border-color: var(--red);
+      background-color: var(--red);
+      color: #ffffff;
+    }
+
+    .cart-box input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .cart-box input:focus {
+      outline: none;
+      border-color: var(--red);
+    }
+
+    .cart-summary-box {
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.9rem;
+    }
+
+    .cart-summary-line {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+    }
+
+    .cart-total-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--red-text);
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    #whatsapp-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 9px;
+      background-color: var(--whatsapp);
+      color: #111;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.96rem;
+    }
+
+    #whatsapp-btn:hover {
+      filter: brightness(1.05);
+    }
+
+    .whatsapp-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .footer-wa-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--whatsapp);
+      font-weight: 700;
+      vertical-align: middle;
+    }
+
+    .footer-wa-icon {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .footer-fb-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #93c5fd;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .footer-fb-link:hover {
+      text-decoration: underline;
+    }
+
+    .footer-map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #fcd34d;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .footer-map-link:hover {
+      text-decoration: underline;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      z-index: 300;
+      transform: translate(-50%, 24px);
+      background-color: #1c1c1c;
+      color: var(--text);
+      border: 1px solid var(--red);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: var(--shadow);
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    footer {
+      margin-top: 26px;
+      border-top: 2px solid var(--red);
+      background-color: rgba(22, 22, 22, 0.96);
+      padding: 24px 18px;
+    }
+
+    .footer-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .footer-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--red);
+      background-color: #f7f5ee;
+    }
+
+    .footer-grid h3 {
+      color: var(--text);
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .footer-brand-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 800;
+      direction: ltr;
+    }
+
+    @media (max-width: 720px) {
+      .fb-header-link {
+        display: none;
+      }
+
+      .map-label {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-group">
+      <img class="header-logo" src="La Famille.jpg" alt="شعار La Famille Restaurant" onerror="this.style.display='none'" />
+      <div class="brand">La Famille Restaurant</div>
+    </div>
+    <div class="header-actions">
+      <a class="map-header-link" href="https://maps.app.goo.gl/SdtsPkCB19V745QQA?g_st=ic" target="_blank" rel="noopener noreferrer" title="موقع المطعم على الخريطة" aria-label="موقع المطعم على الخريطة">
+        <svg class="pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/>
+          <circle cx="12" cy="9" r="2.5"/>
+        </svg>
+        <span class="map-label">الخريطة</span>
+      </a>
+      <a class="fb-header-link" href="https://www.facebook.com/lafamillealgerie" target="_blank" rel="noopener noreferrer">صفحة فيسبوك</a>
+      <button id="cart-btn" type="button">السلة (<span id="cart-count">0</span>)</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="hero-badge">🚚 التوصيل متوفر • تحضير يومي طازج</span>
+      <h2>مرحبًا بك في مطعمنا</h2>
+      <p>بيتزا مخبوزة على الحجر، برجر مشوي، تاكوس غني بالحشوات، سوفلي ذهبي، وتيراميسو منزلي محضر حسب الطلب.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#menu-section">تصفح القائمة</a>
+        <a class="btn-secondary" href="#info-section">التوصيل والمعلومات</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu-section" class="container controls">
+    <input id="search-input" type="text" placeholder="ابحث عن طبق..." />
+    <div class="categories">
+      <button class="cat-btn active" type="button" data-category="الكل">الكل</button>
+      <button class="cat-btn" type="button" data-category="بيتزا أربعة فصول">بيتزا أربعة فصول</button>
+      <button class="cat-btn" type="button" data-category="برجر">برجر</button>
+      <button class="cat-btn" type="button" data-category="تاكوس">تاكوس</button>
+      <button class="cat-btn" type="button" data-category="سوفلي">سوفلي</button>
+      <button class="cat-btn" type="button" data-category="تيراميسو">تيراميسو</button>
+    </div>
+  </section>
+
+  <main id="menu" class="container"></main>
+
+  <section class="container gallery-section" aria-label="معرض صور المطعم">
+    <div class="gallery-box">
+      <div class="gallery-header">
+        <h2>معرض صور المطعم</h2>
+        <p>لقطات من تحضيراتنا اليومية والصحون العائلية في La Famille.</p>
+      </div>
+      <div class="gallery-grid">
+        <figure class="gallery-card">
+          <img src="1.jpg" alt="صورة 1: بيتزا طازجة أمام خلفية La Famille" onerror="this.style.opacity='0.15'" />
+          <figcaption class="gallery-caption">1 • بيتزا طازجة في الفرن</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="2.jpg" alt="صورة 2: بيتزا داخل علبة La Famille" onerror="this.style.opacity='0.15'" />
+          <figcaption class="gallery-caption">2 • بيتزا في علبة التقديم</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="3.jpg" alt="صورة 3: صحن عائلي متكامل من La Famille" onerror="this.style.opacity='0.15'" />
+          <figcaption class="gallery-caption">3 • صحن عائلي متكامل</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="container rating-section" aria-label="تقييم الخدمة">
+    <div class="rating-box">
+      <h2>قيّم تجربتك مع الخدمة</h2>
+      <p>اختر عدد النجوم من 1 إلى 5 لمشاركة رأيك حول جودة الطعام وسرعة الخدمة.</p>
+      <div class="stars-group" role="group" aria-label="تقييم من 5 نجوم">
+        <button type="button" class="star-btn" data-stars="1" aria-label="نجمة واحدة">★</button>
+        <button type="button" class="star-btn" data-stars="2" aria-label="نجمتان">★</button>
+        <button type="button" class="star-btn" data-stars="3" aria-label="3 نجوم">★</button>
+        <button type="button" class="star-btn" data-stars="4" aria-label="4 نجوم">★</button>
+        <button type="button" class="star-btn" data-stars="5" aria-label="5 نجوم">★</button>
+      </div>
+      <div class="rating-meta">
+        <div id="rating-status">لم يتم اختيار تقييم بعد.</div>
+        <div class="rating-summary">
+          التقييم العام: <strong id="rating-avg">0.0</strong> / 5 (<span id="rating-count">0</span> تقييم)
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="cart-modal">
+    <div class="cart-box">
+      <div class="cart-header">
+        <h2>طلبك</h2>
+        <div class="cart-header-actions">
+          <button id="clear-cart-btn" type="button">تفريغ</button>
+          <button id="close-cart" type="button">إغلاق</button>
+        </div>
+      </div>
+
+      <div id="cart-items"></div>
+
+      <div class="order-type-group">
+        <button type="button" class="type-btn active" data-type="Delivery">توصيل 🚚</button>
+        <button type="button" class="type-btn" data-type="Pickup">استلام من المحل</button>
+      </div>
+
+      <input id="customer-name" type="text" placeholder="الاسم الكامل *" />
+      <input id="customer-phone" type="tel" placeholder="رقم الهاتف *" />
+      <input id="customer-address" type="text" placeholder="العنوان / الحي (للتوصيل)" />
+      <input id="customer-note" type="text" placeholder="ملاحظة خاصة (مثل: صلصة إضافية، بدون حار)" />
+
+      <div class="cart-summary-box">
+        <div class="cart-summary-line">
+          <span>عدد الأصناف:</span>
+          <span id="cart-items-count">0</span>
+        </div>
+        <div class="cart-summary-line">
+          <span>التوصيل:</span>
+          <span id="delivery-fee-label">مجاني</span>
+        </div>
+        <div class="cart-total-row">
+          <span>المجموع النهائي:</span>
+          <span id="cart-total">0 دج</span>
+        </div>
+      </div>
+
+      <button id="whatsapp-btn" type="button">
+        <svg class="whatsapp-icon" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+          <path d="M16.004 2.667C8.636 2.667 2.667 8.636 2.667 16.004c0 2.356.615 4.656 1.784 6.684L2.55 29.45l6.942-1.821a13.28 13.28 0 0 0 6.512 1.662h.006c7.367 0 13.337-5.97 13.337-13.337 0-3.562-1.387-6.91-3.906-9.429a13.253 13.253 0 0 0-9.447-3.858zm7.835 19.013c-.327.92-1.894 1.758-2.642 1.87-.675.102-1.53.145-2.467-.153-.568-.181-1.298-.422-2.238-.824-3.938-1.7-6.51-5.667-6.707-5.93-.197-.263-1.602-2.13-1.602-4.064 0-1.934 1.013-2.885 1.373-3.279.36-.394.785-.492 1.047-.492.262 0 .524.003.753.014.242.011.566-.092.886.675.327.787 1.114 2.716 1.212 2.913.098.197.164.426.033.688-.131.263-.197.426-.393.656-.197.23-.414.513-.59.689-.197.197-.402.41-.173.803.23.394 1.021 1.684 2.192 2.726 1.505 1.342 2.774 1.758 3.167 1.954.394.197.623.164.852-.098.23-.263.983-1.147 1.245-1.54.263-.394.524-.328.885-.197.36.131 2.292 1.081 2.685 1.278.394.197.656.295.754.459.098.164.098.949-.23 1.869z"/>
+        </svg>
+        <span>إرسال الطلب عبر واتساب</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <footer id="info-section">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img class="footer-logo" src="La Famille.jpg" alt="شعار La Famille Restaurant" onerror="this.style.display='none'" />
+          <h3 class="footer-brand-name">La Famille Restaurant</h3>
+        </div>
+        <p>وجبات عائلية وطلبات سريعة للتحضير أو التوصيل.</p>
+        <div class="footer-links">
+          <a class="footer-map-link" href="https://maps.app.goo.gl/SdtsPkCB19V745QQA?g_st=ic" target="_blank" rel="noopener noreferrer">
+            <svg class="pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/>
+              <circle cx="12" cy="9" r="2.5"/>
+            </svg>
+            <span>موقع المطعم على الخريطة</span>
+          </a>
+          <a class="footer-fb-link" href="https://www.facebook.com/lafamillealgerie" target="_blank" rel="noopener noreferrer">صفحتنا على فيسبوك (@lafamillealgerie)</a>
+        </div>
+      </div>
+      <div>
+        <h3>أوقات العمل</h3>
+        <p>كل يوم: 11:00 صباحًا – 11:30 مساءً</p>
+      </div>
+      <div>
+        <h3>التوصيل 🚚</h3>
+        <p>
+          التوصيل متوفر • إرسال فوري للطلب عبر
+          <span class="footer-wa-inline">
+            <svg class="footer-wa-icon" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+              <path d="M16.004 2.667C8.636 2.667 2.667 8.636 2.667 16.004c0 2.356.615 4.656 1.784 6.684L2.55 29.45l6.942-1.821a13.28 13.28 0 0 0 6.512 1.662h.006c7.367 0 13.337-5.97 13.337-13.337 0-3.562-1.387-6.91-3.906-9.429a13.253 13.253 0 0 0-9.447-3.858zm7.835 19.013c-.327.92-1.894 1.758-2.642 1.87-.675.102-1.53.145-2.467-.153-.568-.181-1.298-.422-2.238-.824-3.938-1.7-6.51-5.667-6.707-5.93-.197-.263-1.602-2.13-1.602-4.064 0-1.934 1.013-2.885 1.373-3.279.36-.394.785-.492 1.047-.492.262 0 .524.003.753.014.242.011.566-.092.886.675.327.787 1.114 2.716 1.212 2.913.098.197.164.426.033.688-.131.263-.197.426-.393.656-.197.23-.414.513-.59.689-.197.197-.402.41-.173.803.23.394 1.021 1.684 2.192 2.726 1.505 1.342 2.774 1.758 3.167 1.954.394.197.623.164.852-.098.23-.263.983-1.147 1.245-1.54.263-.394.524-.328.885-.197.36.131 2.292 1.081 2.685 1.278.394.197.656.295.754.459.098.164.098.949-.23 1.869z"/>
+            </svg>
+            <span>واتساب</span>
+          </span>.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "la_famille_cart_v2";
+    const RATING_KEY = "la_famille_rating_v1";
+    const WHATSAPP_PHONE = "213658460159";
+    const DELIVERY_FEE = 0;
+
+    const menuItems = [
+      {
+        id: 1,
+        name: "بيتزا أربعة فصول",
+        category: "بيتزا أربعة فصول",
+        price: 600,
+        sizes: {
+          S: 450,
+          M: 600,
+          L: 800,
+          XL: 1000
+        },
+        defaultSize: "M",
+        img: "Pizza Quatre saisons.jpg",
+        desc: "صلصة طماطم غنية، موزاريلا ذائبة، وأربع نكهات متنوعة."
+      },
+      {
+        id: 2,
+        name: "برجر",
+        category: "برجر",
+        price: 450,
+        img: "Burger.jpg",
+        desc: "قطعة لحم متبلة مع جبن ذائب، خس طازج، وصلصة مميزة داخل خبز طري."
+      },
+      {
+        id: 3,
+        name: "تاكوس",
+        category: "تاكوس",
+        price: 550,
+        img: "tacos.jpg",
+        desc: "خبز تورتيلا محمص بحشوة لحم متبل، بطاطا مقلية، وصلصة جبن."
+      },
+      {
+        id: 4,
+        name: "سوفلي",
+        category: "سوفلي",
+        price: 500,
+        img: "Soufflé.jpg",
+        desc: "عجينة مخبوزة ذهبية بحشوة دافئة ولذيذة."
+      },
+      {
+        id: 5,
+        name: "تيراميسو",
+        category: "تيراميسو",
+        price: 120,
+        img: "Tiramisu.jpg",
+        desc: "تحلية طبقات كريمية مزينة بالكاكاو."
+      }
+    ];
+
+    const ratingLabels = {
+      1: "سيئة (1/5)",
+      2: "مقبولة (2/5)",
+      3: "جيدة (3/5)",
+      4: "جيدة جدًا (4/5)",
+      5: "ممتازة (5/5)"
+    };
+
+    let cart = normalizeCart(loadCart());
+    let ratingState = loadRating();
+    let selectedCategory = "الكل";
+    let selectedSizes = {};
+    let orderType = "Delivery";
+    let toastTimer = null;
+
+    menuItems.forEach(item => {
+      if (item.sizes) {
+        selectedSizes[item.id] = item.defaultSize || Object.keys(item.sizes)[0];
+      }
+    });
+
+    const menuEl = document.getElementById("menu");
+    const cartCountEl = document.getElementById("cart-count");
+    const cartItemsCountEl = document.getElementById("cart-items-count");
+    const deliveryFeeLabelEl = document.getElementById("delivery-fee-label");
+    const cartModalEl = document.getElementById("cart-modal");
+    const cartItemsEl = document.getElementById("cart-items");
+    const cartTotalEl = document.getElementById("cart-total");
+    const searchInputEl = document.getElementById("search-input");
+    const addressInputEl = document.getElementById("customer-address");
+    const starButtons = Array.from(document.querySelectorAll(".star-btn"));
+    const ratingStatusEl = document.getElementById("rating-status");
+    const ratingAvgEl = document.getElementById("rating-avg");
+    const ratingCountEl = document.getElementById("rating-count");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(message) {
+      if (!toastEl) return;
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 1900);
+    }
+
+    function loadCart() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("la_famille_cart_v1");
+        return saved ? JSON.parse(saved) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function normalizeCart(rawList) {
+      if (!Array.isArray(rawList)) return [];
+      const merged = new Map();
+
+      for (const raw of rawList) {
+        if (!raw || !raw.name) continue;
+        const qty = Math.max(0, Number(raw.qty) || 0);
+        if (qty <= 0) continue;
+
+        const product = menuItems.find(m => m.id === raw.id || m.name === String(raw.name).replace(/\s*\([SMLX]+\)\s*$/, ""));
+        const size = raw.size || null;
+        const unitPrice = product ? getItemPrice(product, size) : (Number(raw.price) || 0);
+        const key = raw.cartKey || (size ? `${product ? product.id : raw.id}__${size}` : `${product ? product.id : raw.id}`);
+        const cleanName = product && size && !String(raw.name).includes(`(${size})`)
+          ? `${product.name} (${size})`
+          : String(raw.name);
+
+        if (merged.has(key)) {
+          merged.get(key).qty += qty;
+        } else {
+          merged.set(key, {
+            cartKey: String(key),
+            id: product ? product.id : raw.id,
+            name: cleanName,
+            size,
+            price: unitPrice,
+            qty
+          });
+        }
+      }
+
+      return Array.from(merged.values());
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+        localStorage.removeItem("la_famille_cart_v1");
+      } catch {}
+    }
+
+    function getItemPrice(item, size) {
+      if (item.sizes && size && item.sizes[size] !== undefined) {
+        return item.sizes[size];
+      }
+      return item.price;
+    }
+
+    function getCartKey(id, size) {
+      return size ? `${id}__${size}` : `${id}`;
+    }
+
+    function selectSize(id, size) {
+      selectedSizes[id] = size;
+      renderMenu();
+    }
+
+    function loadRating() {
+      try {
+        const saved = localStorage.getItem(RATING_KEY);
+        if (!saved) {
+          return { userRating: 0, totalScore: 0, count: 0 };
+        }
+        const parsed = JSON.parse(saved);
+        return {
+          userRating: Number(parsed.userRating) || 0,
+          totalScore: Number(parsed.totalScore) || 0,
+          count: Number(parsed.count) || 0
+        };
+      } catch {
+        return { userRating: 0, totalScore: 0, count: 0 };
+      }
+    }
+
+    function saveRating() {
+      try {
+        localStorage.setItem(RATING_KEY, JSON.stringify(ratingState));
+      } catch {}
+    }
+
+    function setRating(stars) {
+      const value = Number(stars);
+      if (value < 1 || value > 5) return;
+
+      if (ratingState.userRating > 0) {
+        ratingState.totalScore = ratingState.totalScore - ratingState.userRating + value;
+      } else {
+        ratingState.totalScore += value;
+        ratingState.count += 1;
+      }
+      ratingState.userRating = value;
+      saveRating();
+      renderRatingUI();
+      showToast(`تم تسجيل تقييمك (${value}/5)`);
+    }
+
+    function renderRatingUI() {
+      starButtons.forEach(btn => {
+        const btnVal = Number(btn.dataset.stars);
+        btn.classList.toggle("active", btnVal <= ratingState.userRating);
+      });
+
+      if (ratingState.userRating > 0) {
+        ratingStatusEl.textContent = `تقييمك الحالي: ${ratingLabels[ratingState.userRating]}`;
+      } else {
+        ratingStatusEl.textContent = "لم يتم اختيار تقييم بعد.";
+      }
+
+      const avg = ratingState.count > 0 ? (ratingState.totalScore / ratingState.count).toFixed(1) : "0.0";
+      ratingAvgEl.textContent = avg;
+      ratingCountEl.textContent = ratingState.count;
+    }
+
+    function getItemQty(cartKey) {
+      const found = cart.find(item => item.cartKey === cartKey);
+      return found ? found.qty : 0;
+    }
+
+    function renderMenu() {
+      const query = searchInputEl.value.trim().toLowerCase();
+
+      const filtered = menuItems.filter(item => {
+        const matchCategory = selectedCategory === "الكل" || item.category === selectedCategory;
+        const matchSearch =
+          item.name.toLowerCase().includes(query) ||
+          item.desc.toLowerCase().includes(query);
+        return matchCategory && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        menuEl.innerHTML = `<div class="empty-menu">لا توجد أطباق مطابقة لبحثك حاليًا.</div>`;
+        return;
+      }
+
+      menuEl.innerHTML = filtered.map(item => {
+        const activeSize = item.sizes ? (selectedSizes[item.id] || item.defaultSize) : null;
+        const currentPrice = getItemPrice(item, activeSize);
+        const cartKey = getCartKey(item.id, activeSize);
+        const qty = getItemQty(cartKey);
+
+        const sizesHtml = item.sizes
+          ? `<div class="size-group">
+               ${Object.keys(item.sizes).map(sz => `
+                 <button type="button" class="size-btn ${sz === activeSize ? "active" : ""}" onclick="selectSize(${item.id}, '${sz}')">${sz}</button>
+               `).join("")}
+             </div>`
+          : "";
+
+        const actionHtml = qty === 0
+          ? `<button type="button" class="add-btn" onclick="addToCart(${item.id})">أضف إلى السلة</button>`
+          : `<div class="card-qty-box">
+               <button type="button" onclick="changeQty('${cartKey}', -1)">-</button>
+               <span>${qty} في السلة</span>
+               <button type="button" onclick="changeQty('${cartKey}', 1)">+</button>
+             </div>`;
+
+        return `
+          <div class="card">
+            <div class="card-img-wrap">
+              <img src="${item.img}" alt="${item.name}" onerror="this.style.opacity='0.15'">
+              <span class="card-cat-tag">${item.category}</span>
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <div class="card-title">${item.name}${activeSize ? ` (${activeSize})` : ""}</div>
+                <div class="card-desc">${item.desc}</div>
+                ${sizesHtml}
+                <div class="card-price">${currentPrice} دج</div>
+              </div>
+              ${actionHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function addToCart(id) {
+      const product = menuItems.find(item => item.id === id);
+      if (!product) return;
+
+      const size = product.sizes ? (selectedSizes[id] || product.defaultSize) : null;
+      const unitPrice = getItemPrice(product, size);
+      const cartKey = getCartKey(id, size);
+      const displayName = size ? `${product.name} (${size})` : product.name;
+
+      const existing = cart.find(item => item.cartKey === cartKey);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          cartKey,
+          id: product.id,
+          name: displayName,
+          size,
+          price: unitPrice,
+          qty: 1
+        });
+      }
+      saveCart();
+      updateCartUI();
+      renderMenu();
+      showToast(`تمت إضافة "${displayName}" إلى السلة`);
+    }
+
+    function changeQty(cartKey, delta) {
+      const idx = cart.findIndex(item => item.cartKey === cartKey);
+      if (idx === -1) return;
+
+      const removedName = cart[idx].name;
+      const nextQty = (Number(cart[idx].qty) || 0) + Number(delta);
+      if (nextQty <= 0) {
+        cart.splice(idx, 1);
+        showToast(`تم حذف "${removedName}" من السلة`);
+      } else {
+        cart[idx].qty = nextQty;
+      }
+      saveCart();
+      updateCartUI();
+      renderMenu();
+    }
+
+    function removeFromCart(cartKey) {
+      const target = cart.find(item => item.cartKey === cartKey);
+      cart = cart.filter(item => item.cartKey !== cartKey);
+      saveCart();
+      updateCartUI();
+      renderMenu();
+      if (target) showToast(`تم حذف "${target.name}"`);
+    }
+
+    function clearCart() {
+      cart = [];
+      saveCart();
+      updateCartUI();
+      renderMenu();
+      showToast("تم تفريغ السلة");
+    }
+
+    function getDeliveryAmount() {
+      if (cart.length === 0 || orderType !== "Delivery") return 0;
+      return Number(DELIVERY_FEE) || 0;
+    }
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const itemsSubtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const deliveryAmount = getDeliveryAmount();
+      const finalTotal = itemsSubtotal + deliveryAmount;
+
+      cartCountEl.textContent = totalQty;
+      cartItemsCountEl.textContent = totalQty;
+
+      if (orderType === "Pickup") {
+        deliveryFeeLabelEl.textContent = "استلام من المحل (0 دج)";
+      } else {
+        deliveryFeeLabelEl.textContent = deliveryAmount > 0 ? `${deliveryAmount} دج` : "مجاني";
+      }
+
+      cartTotalEl.textContent = `${finalTotal} دج`;
+
+      if (cart.length === 0) {
+        cartItemsEl.innerHTML = "<p>السلة فارغة حاليًا.</p>";
+        return;
+      }
+
+      cartItemsEl.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div>
+            <strong>${item.name}</strong>
+            <div class="cart-item-sub">${item.price} دج للوحدة • المجموع: ${item.price * item.qty} دج</div>
+          </div>
+          <div class="qty-controls">
+            <button type="button" onclick="changeQty('${item.cartKey}', -1)" title="إنقاص الكمية">-</button>
+            <span>${item.qty}</span>
+            <button type="button" onclick="changeQty('${item.cartKey}', 1)" title="زيادة الكمية">+</button>
+            <button type="button" class="remove-item-btn" onclick="removeFromCart('${item.cartKey}')" title="حذف الصنف">✕</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    starButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        setRating(btn.dataset.stars);
+      });
+    });
+
+    document.querySelectorAll(".cat-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedCategory = btn.dataset.category;
+        renderMenu();
+      });
+    });
+
+    document.querySelectorAll(".type-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".type-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        orderType = btn.dataset.type;
+        addressInputEl.style.display = orderType === "Delivery" ? "block" : "none";
+        updateCartUI();
+      });
+    });
+
+    searchInputEl.addEventListener("input", renderMenu);
+
+    document.getElementById("cart-btn").addEventListener("click", () => {
+      updateCartUI();
+      cartModalEl.classList.add("open");
+    });
+
+    document.getElementById("clear-cart-btn").addEventListener("click", clearCart);
+
+    document.getElementById("close-cart").addEventListener("click", () => {
+      cartModalEl.classList.remove("open");
+    });
+
+    cartModalEl.addEventListener("click", (e) => {
+      if (e.target === cartModalEl) {
+        cartModalEl.classList.remove("open");
+      }
+    });
+
+    document.getElementById("whatsapp-btn").addEventListener("click", () => {
+      if (cart.length === 0) {
+        alert("يرجى إضافة طبق واحد على الأقل إلى السلة أولًا.");
+        return;
+      }
+
+      const name = document.getElementById("customer-name").value.trim();
+      const phone = document.getElementById("customer-phone").value.trim();
+      const address = addressInputEl.value.trim();
+      const note = document.getElementById("customer-note").value.trim();
+
+      if (!name || !phone) {
+        alert("يرجى إدخال الاسم الكامل ورقم الهاتف.");
+        return;
+      }
+
+      if (orderType === "Delivery" && !address) {
+        alert("يرجى إدخال عنوان التوصيل.");
+        return;
+      }
+
+      const itemsSubtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const deliveryAmount = getDeliveryAmount();
+      const totalPrice = itemsSubtotal + deliveryAmount;
+
+      const lines = cart.map(item => `- ${item.name} × ${item.qty} (${item.price * item.qty} دج)`).join("\n");
+      const ratingLine = ratingState.userRating > 0
+        ? `تقييم الخدمة: ${"★".repeat(ratingState.userRating)}${"☆".repeat(5 - ratingState.userRating)} (${ratingState.userRating}/5)\n`
+        : "";
+
+      const message =
+        `طلب جديد - La Famille Restaurant\n` +
+        `نوع الطلب: ${orderType === "Delivery" ? "توصيل 🚚" : "استلام من المحل"}\n` +
+        `الاسم: ${name}\n` +
+        `الهاتف: ${phone}\n` +
+        (orderType === "Delivery" ? `العنوان: ${address}\n` : "") +
+        (note ? `ملاحظة: ${note}\n` : "") +
+        ratingLine +
+        `\nالأصناف:\n${lines}\n` +
+        (orderType === "Delivery" ? `\nالتوصيل: ${deliveryAmount > 0 ? `${deliveryAmount} دج` : "مجاني"}` : "") +
+        `\nالمجموع: ${totalPrice} دج`;
+
+      const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+    });
+
+    saveCart();
+    renderMenu();
+    updateCartUI();
+    renderRatingUI();
+  </script>
+</body>
+</html>
